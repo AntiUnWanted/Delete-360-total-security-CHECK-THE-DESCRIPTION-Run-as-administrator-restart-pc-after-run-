@@ -1,0 +1,37 @@
+🛡️ 360 Total Security Hard Isolator (BAT-Script)
+⚠️ WARNING: DISCLAMER
+This script is provided "AS IS". The author is not responsible for any direct or indirect damage, data loss, system instability, or "bricking" of antivirus software. Run this script at your own risk. It performs deep modifications to the Windows Registry and Access Control Lists (ACL).
+📖 Overview
+This tool is designed for the forced isolation and suppression of 360 Total Security (Qihoo 360). It is intended for scenarios where the antivirus cannot be uninstalled by standard means, is locked by a forgotten password, or its self-protection interferes with system operations.
+This is not a standard uninstaller — it is a "surgical lockout" that strips the antivirus of its ability to start, protect itself, or control the OS.
+🛠 How It Works (Technical Breakdown)
+The script executes 5 critical stages of "neutralization":
+1. Driver Suppression (Kernel Mode)
+The core of 360 TS lies in its self-protection drivers (Q360SelfProtection, 360AvCore, etc.). The script forcibly sets these services to Disabled and attempts to stop them. Without this step, any attempt to modify files or registry keys would be blocked by the antivirus kernel.
+2. IFEO Hijacking (Process Blockade)
+The script utilizes the Image File Execution Options mechanism:
+It creates a "debugger" entry in the registry for every 360 executable (tray, engine, client).
+The command ntsd -c q is assigned as the debugger, which closes instantly upon launch.
+Result: Whenever Windows tries to launch the antivirus, it launches a "dummy" process that terminates immediately. The antivirus is physically unable to "rise."
+3. Registry "Hardening" (ACL Lock)
+To prevent 360 TS from restoring its registry keys upon reboot, the script uses PowerShell to apply strict Access Control Lists (ACL). It sets a Deny Write rule for everyone, including the SYSTEM account. This "freezes" the blockade.
+4. Task Scheduler Cleanup
+Antivirus software often uses the Windows Task Scheduler to "resurrect" itself or run updates. The script scans all scheduled tasks and forcibly unregisters any task containing "360" in its name.
+5. Windows Defender Resuscitation
+360 TS often disables the built-in Windows Defender via Group Policies. The script forcibly restores the DisableAntiSpyware = 0 keys to return system protection control to the native Windows tools.
+❓ Frequently Asked Questions (FAQ)
+Can I download/reinstall 360 TS after running this?
+Short answer: NO.
+If you run a fresh installer, it will likely fail or be unable to start its processes. The script creates "scorched earth" in the registry. To revert this, you would need to manually take ownership of the IFEO registry keys, remove the Deny rules, and delete the created entries.
+Do I need to delete files manually?
+Yes. After running the script and rebooting, the antivirus becomes "dead weight." You can then navigate to C:\Program Files (x86)\360 and delete the folder. It will no longer be able to protect its files from deletion.
+Why are Administrator rights required?
+The script interacts with kernel-level drivers and protected HKEY_LOCAL_MACHINE registry hives. It cannot bypass 360's self-protection without elevated privileges.
+🚀 Execution Instructions
+Right-click the .bat file.
+Select "Run as Administrator".
+Wait for the "DONE" message.
+REBOOT YOUR COMPUTER IMMEDIATELY. This is critical to ensure drivers are fully unloaded from memory.
+(Optional) Delete the remaining antivirus folders.
+Author: [AntiUnWanted]
+Version: 1.0 (Hard Isolation Mode)
