@@ -1,0 +1,2 @@
+# Delete-360-total-security-CHECK-THE-DESCRIPTION-Run-as-administrator-restart-pc-after-run-
+⚠️ WARNING! This is a one-way ticket. This tool makes deep changes to Registry permissions. Once applied, reinstalling the blocked software will be nearly impossible without advanced manual permission editing. USE AT YOUR OWN RISK! The author is not responsible for any system instability or loss of data,run as administrator and restart after run
